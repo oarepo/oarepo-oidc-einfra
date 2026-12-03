@@ -78,7 +78,3 @@ include = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[tool.uv.sources]
-oarepo-requests = { path = "../oarepo-requests", editable = true }
-oarepo-workflows = { path = "../../oarepo-workflows", editable = true }
