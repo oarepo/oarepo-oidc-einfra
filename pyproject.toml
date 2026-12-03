@@ -10,33 +10,31 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "oarepo[rdm,tests]>=14,<15",
-    "oarepo-runtime>=8.0.0,<9.0.0",
-    "oarepo-requests>=11.0.0,<12.0.0",
+    "oarepo>=15.0.0b10.dev0,<16",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",
+    "oarepo-requests>=12.0.0a1,<13.0.0",
     "boto3",
     "urnparse",
     "tqdm",
 
     # invenio dependencies
-    "invenio-communities>=28.0.0,<29.0.0",
+    "invenio-communities>=30.0.2,<31.0.0",
     "invenio-audit-logs",
 ]
 
 
 [project.optional-dependencies]
 dev = [
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
     "oarepo-invenio-typing-stubs",
 ]
 tests = [
-    "pytest-invenio",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
     "responses",
 
     # invenio dependencies
     "invenio-app>=3.0.0,<4.0.0",
-    "invenio-oauth2server>=5.0.0,<6.0.0",
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14,<15",
+    "invenio-oauth2server>=6.0.0,<7.0.0",
 ]
 
 [project.entry-points."invenio_access.actions"]
@@ -80,3 +78,7 @@ include = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+oarepo-requests = { path = "../oarepo-requests", editable = true }
+oarepo-workflows = { path = "../../oarepo-workflows", editable = true }
